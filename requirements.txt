@@ -1,0 +1,9 @@
+Flask
+streamlit
+requests
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+
