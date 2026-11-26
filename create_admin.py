@@ -34,7 +34,7 @@ def create_admin():
     
     email = input("Admin Email :").strip().lower()
     if not email:
-        print("Error : AAdmin Email Is Required.")
+        print("Error : Admin Email Is Required.")
         
         return
 
@@ -51,7 +51,7 @@ def create_admin():
     confirm_password = getpass("Confirm Password: ")
 
     if password != confirm_password:
-        print("Error: Password DO Not Match.")
+        print("Error: Password Do Not Match.")
         return
 
     password_hash = hash_password(password)
@@ -81,7 +81,7 @@ def create_admin():
         ).fetchone()
 
         if existing_admin:
-            print("\n Error : An Admin With This EMail Already exists.")
+            print("\n Error : An Admin With This Email Already exists.")
 
             return
 

@@ -1,13 +1,31 @@
-# Environment variables
-.env
 
-# SQLite database
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases
 *.db
 *.sqlite
 *.sqlite3
 
-# ML generated model
+# Generated ML models
 *.joblib
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Streamlit
 .streamlit/
@@ -21,3 +39,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local debugging scripts
+/test_admin_dashboard.py
+/test_admin_session.py
+/test_save_prediction.py
+/check_tables.py
