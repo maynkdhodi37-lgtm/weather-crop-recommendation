@@ -9,6 +9,79 @@ st.set_page_config(
     layout="wide"
 )
 
+
+# Page styling
+
+st.markdown(
+    """
+    <style>
+    .block-container {
+        max-width: 1450px !important;
+        padding-top: 2rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    .admin-prediction-header {
+        background: linear-gradient(115deg, #103f2e, #176b3d);
+        color: white;
+        padding: 30px 34px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 22px rgba(16, 63, 46, 0.12);
+    }
+
+    .admin-prediction-header h2 {
+        color: white !important;
+        font-size: 27px !important;
+        margin: 0 0 10px 0 !important;
+    }
+
+    .admin-prediction-header p {
+        color: #e5f3e9 !important;
+        margin: 0 !important;
+        font-size: 15px;
+    }
+
+    [data-testid="stMetric"] {
+        background: white;
+        border: 1px solid #dce8df;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #145c36;
+        font-weight: 700;
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid #dce8df;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .stButton > button {
+        border-radius: 9px;
+        min-height: 42px;
+        font-weight: 600;
+    }
+
+    @media(max-width: 768px) {
+        .block-container {
+            padding: 1rem !important;
+        }
+
+        .admin-prediction-header {
+            padding: 22px;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
 API_BASE_URL = "http://127.0.0.1:5000/api"
 VERIFY_URL = f"{API_BASE_URL}/admin/verify"
 PREDICTIONS_URL = f"{API_BASE_URL}/admin/predictions"
@@ -18,9 +91,18 @@ if "api_session" not in st.session_state:
 
 api_session = st.session_state.api_session
 
-st.title("Prediction Management")
-st.write("View all crop predictions made by registered users.")
-st.divider()
+st.markdown(
+    """
+    <div class="admin-prediction-header">
+        <h2>📊 Prediction Management Center</h2>
+        <p>
+            Monitor crop recommendations, review soil and weather
+            inputs, and track predictions made by registered users.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 try:
     # Verify admin session

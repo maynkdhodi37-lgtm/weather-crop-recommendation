@@ -1,10 +1,37 @@
 
 import streamlit as st
 import requests
+from pathlib import Path
 
-# ==========================================
-# API CONFIGURATION
-# ==========================================
+st.set_page_config(
+    page_title="Register | Crop Recommendation",
+    page_icon="🌱",
+    layout="centered"
+)
+# Load shared CSS
+CSS_FILE = Path(__file__).parent.parent / "assets" / "style.css"
+
+if CSS_FILE.exists():
+    with open(CSS_FILE, "r", encoding="utf-8") as file:
+        st.markdown(
+            f"<style>{file.read()}</style>",
+            unsafe_allow_html=True
+        )
+
+# Hide sidebar on Registration page
+st.markdown(
+    """
+    <style>
+        section[data-testid="stSidebar"],
+        button[data-testid="stSidebarCollapsedControl"],
+        [data-testid="stSidebarNav"] {
+            display: none !important;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+# API configuration
 
 API_BASE_URL = "http://127.0.0.1:5000/api"
 
@@ -13,9 +40,7 @@ VERIFY_OTP_URL = f"{API_BASE_URL}/auth/verify-otp"
 REGISTER_URL = f"{API_BASE_URL}/auth/register-with-otp"
 
 
-# ==========================================
-# SESSION STATE INITIALIZATION
-# ==========================================
+# Session state
 
 if "api_session" not in st.session_state:
     st.session_state.api_session = requests.Session()
@@ -41,23 +66,28 @@ if "registration_password" not in st.session_state:
 if "registration_success" not in st.session_state:
     st.session_state.registration_success = False
 
-
-# ==========================================
-# PAGE HEADER
-# ==========================================
-
-st.title("📝 Create Your Account")
-
-st.write(
-    "Register to use the Weather-Based Crop Recommendation System."
+st.markdown(
+    """
+    <div style="text-align:center; padding:20px 0;">
+        <div style="font-size:55px;">🌱</div>
+        <h1 style="color:#14532d; margin-bottom:8px;">
+            Create Your Account
+        </h1>
+        <p style="color:#64748b; font-size:15px;">
+            Join our Weather-Based Crop Recommendation System
+        </p>
+        <p style="color:#64748b;">
+            Register and verify your email to get started.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 st.divider()
 
 
-# ==========================================
-# REGISTRATION SUCCESS
-# ==========================================
+# Registration success
 
 if st.session_state.registration_success:
 
@@ -73,9 +103,7 @@ if st.session_state.registration_success:
         st.switch_page("pages/login.py")
 
 
-# ==========================================
-# REGISTRATION FORM
-# ==========================================
+# Registration form
 
 else:
 
@@ -110,10 +138,7 @@ else:
             use_container_width=True
         )
 
-
-    # ==========================================
-    # SEND OTP
-    # ==========================================
+    # Send OTP
 
     if register_button:
 
@@ -168,10 +193,7 @@ else:
                 else:
 
                     st.error(
-                        result.get(
-                            "message",
-                            "Unable to send OTP."
-                        )
+                        result.get("message", "Unable to send OTP.")
                     )
 
             except requests.exceptions.RequestException:
@@ -185,10 +207,7 @@ else:
 
                 st.error("Invalid response received from the server.")
 
-
-    # ==========================================
-    # OTP VERIFICATION
-    # ==========================================
+    # OTP verification
 
     if st.session_state.otp_sent and not st.session_state.registration_success:
 
@@ -242,9 +261,7 @@ else:
                             st.session_state.otp_verified = True
                             st.session_state.verified_otp = otp
 
-                            st.success(
-                                "Email verified successfully!"
-                            )
+                            st.success("Email verified successfully!")
 
                             st.rerun()
 
@@ -259,24 +276,17 @@ else:
 
                     except requests.exceptions.RequestException:
 
-                        st.error(
-                            "Unable to connect to the backend."
-                        )
+                        st.error("Unable to connect to the backend.")
 
                     except ValueError:
 
-                        st.error(
-                            "Invalid response received from the server."
-                        )
+                        st.error("Invalid response received from the server.")
 
         else:
 
             st.success("Your email has been verified successfully.")
 
-
-    # ==========================================
-    # CREATE ACCOUNT
-    # ==========================================
+    # Create account
 
     if st.session_state.otp_verified and not st.session_state.registration_success:
 
@@ -309,7 +319,6 @@ else:
 
                 if response.ok and result.get("success"):
 
-                    # Clear registration information
                     st.session_state.otp_sent = False
                     st.session_state.otp_verified = False
                     st.session_state.verified_otp = ""
@@ -318,7 +327,6 @@ else:
                     st.session_state.registration_name = ""
                     st.session_state.registration_password = ""
 
-                    # Show success screen
                     st.session_state.registration_success = True
 
                     st.rerun()
@@ -326,33 +334,23 @@ else:
                 else:
 
                     st.error(
-                        result.get(
-                            "message",
-                            "Registration failed."
-                        )
+                        result.get("message", "Registration failed.")
                     )
 
             except requests.exceptions.RequestException:
 
-                st.error(
-                    "Unable to connect to the backend."
-                )
+                st.error("Unable to connect to the backend.")
 
             except ValueError:
 
-                st.error(
-                    "Invalid response received from the server."
-                )
+                st.error("Invalid response received from the server.")
 
 
-# ==========================================
-# NAVIGATION
-# ==========================================
+# Navigation
 
 st.divider()
 
 if not st.session_state.registration_success:
 
     if st.button("← Back to Login"):
-
         st.switch_page("pages/login.py")

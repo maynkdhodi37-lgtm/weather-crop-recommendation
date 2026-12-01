@@ -2,12 +2,102 @@
 import streamlit as st
 import pandas as pd
 import requests
+import html
 
 st.set_page_config(
     page_title="Admin User Management",
-    page_icon="Users",
+    page_icon="👥",
     layout="wide"
 )
+
+# Page styling
+
+st.markdown(
+    """
+    <style>
+        .block-container {
+            max-width: 1500px !important;
+            width: 95% !important;
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+
+        .admin-hero {
+            background: linear-gradient(120deg, #103f2b, #166534);
+            padding: 28px 32px;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(16,63,43,0.12);
+        }
+
+        .admin-hero h2 {
+            color: white !important;
+            font-size: 27px !important;
+            margin: 0 0 8px 0 !important;
+            border: none !important;
+        }
+
+        .admin-hero p {
+            color: #e2f5e9 !important;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .section-heading {
+            color: #14532d;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 18px 0 14px 0;
+        }
+
+        [data-testid="stMetric"] {
+            background: white;
+            border: 1px solid #dce9df;
+            border-radius: 14px;
+            padding: 20px;
+            min-height: 110px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        [data-testid="stMetricLabel"] {
+            color: #64748b !important;
+            font-weight: 600;
+        }
+
+        [data-testid="stMetricValue"] {
+            color: #14532d !important;
+            font-weight: 750;
+        }
+
+        [data-testid="stDataFrame"] {
+            border: 1px solid #dce9df;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .stButton > button {
+            min-height: 44px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .block-container {
+                width: 100% !important;
+                padding: 1.5rem 1rem !important;
+            }
+
+            .admin-hero {
+                padding: 22px;
+            }
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+# API configuration
 
 API_BASE_URL = "http://127.0.0.1:5000/api"
 
@@ -19,21 +109,10 @@ if "api_session" not in st.session_state:
 
 api_session = st.session_state.api_session
 
-
-# ==========================================
-# PAGE HEADER
-# ==========================================
-
-st.title("Admin User Management")
-st.write("View all registered users in the system.")
-st.divider()
-
-
-# ==========================================
-# ADMIN AUTHENTICATION
-# ==========================================
+# Admin authentication
 
 try:
+
     verify_response = api_session.get(
         VERIFY_URL,
         timeout=10
@@ -48,14 +127,26 @@ try:
         st.stop()
 
     admin_data = verify_response.json().get("admin", {})
-
-    st.subheader(
-        f"Welcome, {admin_data.get('name', 'Admin')}"
+    admin_name = html.escape(
+        str(admin_data.get("name", "Admin"))
     )
 
-    # ======================================
-    # FETCH REGISTERED USERS
-    # ======================================
+    # Welcome header
+
+    st.markdown(
+        f"""
+        <div class="admin-hero">
+            <h2>👥 User Management</h2>
+            <p>
+                Welcome, {admin_name}. View and monitor
+                all registered users in your system.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # Fetch users
 
     response = api_session.get(
         USERS_URL,
@@ -75,9 +166,12 @@ try:
 
     users = result.get("users", [])
 
-    # ======================================
-    # USER STATISTICS
-    # ======================================
+    # User statistics
+
+    st.markdown(
+        '<div class="section-heading">📊 User Overview</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2 = st.columns(2)
 
@@ -93,13 +187,14 @@ try:
             len(users)
         )
 
-    st.divider()
+    st.markdown("---")
 
-    # ======================================
-    # VIEW REGISTERED USERS
-    # ======================================
+    # Registered users
 
-    st.subheader("All Registered Users")
+    st.markdown(
+        '<div class="section-heading">📋 All Registered Users</div>',
+        unsafe_allow_html=True
+    )
 
     if users:
 
@@ -112,7 +207,9 @@ try:
             "created_at"
         ]
 
-        user_df = user_df[display_columns]
+        user_df = user_df.reindex(
+            columns=display_columns
+        )
 
         user_df.columns = [
             "User ID",
@@ -121,38 +218,79 @@ try:
             "Registration Date"
         ]
 
+        # Search users
+
+        search_query = st.text_input(
+            "🔍 Search Users",
+            placeholder="Search by name or email..."
+        )
+
+        if search_query.strip():
+            search_query = search_query.strip()
+
+            mask = (
+                user_df["Name"].astype(str).str.contains(
+                    search_query,
+                    case=False,
+                    na=False
+                )
+                |
+                user_df["Email"].astype(str).str.contains(
+                    search_query,
+                    case=False,
+                    na=False
+                )
+            )
+
+            filtered_df = user_df[mask]
+
+        else:
+            filtered_df = user_df
+
+        st.caption(
+            f"Showing {len(filtered_df)} of {len(user_df)} users"
+        )
+
         st.dataframe(
-            user_df,
+            filtered_df,
             use_container_width=True,
             hide_index=True
         )
 
+        if filtered_df.empty:
+            st.info("No users match your search.")
+
     else:
         st.info("No registered users found.")
 
-    st.divider()
+    # Page actions
 
-    # ======================================
-    # ACTIONS
-    # ======================================
+    st.markdown("---")
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([1, 1])
 
     with col1:
         if st.button(
-            "Refresh Users",
+            "🔄 Refresh Users",
             use_container_width=True
         ):
             st.rerun()
 
     with col2:
         if st.button(
-            "Back to Admin Dashboard",
+            "← Back to Admin Dashboard",
             use_container_width=True
         ):
             st.switch_page(
                 "pages/admin_dashboard.py"
             )
+
+    st.markdown("---")
+
+    st.caption(
+        "Weather-Based Crop Recommendation System | "
+        "Administrator Panel"
+    )
 
 except requests.exceptions.RequestException:
     st.error(

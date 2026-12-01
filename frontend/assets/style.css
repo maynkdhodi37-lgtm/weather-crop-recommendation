@@ -1,0 +1,441 @@
+
+/* =================================
+   WEATHER CROP RECOMMENDATION SYSTEM
+   Main Theme: Forest Green
+================================= */
+
+:root {
+    --primary: #166534;
+    --primary-dark: #14532d;
+    --secondary: #22c55e;
+    --background: #f5f8f5;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --gold: #d4a72c;
+}
+
+/* Main application background */
+.stApp {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Main content area */
+section[data-testid="stMain"] {
+    background-color: var(--background);
+}
+
+/* Main headings */
+h1, h2, h3 {
+    color: var(--primary-dark) !important;
+    font-weight: 700 !important;
+}
+
+/* Paragraphs and labels */
+p, label, .stMarkdown {
+    color: var(--text);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #123b2a;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #ffffff;
+}
+
+section[data-testid="stSidebar"] button {
+    border-radius: 10px;
+}
+
+/* Buttons */
+.stButton > button,
+.stFormSubmitButton > button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background-color: var(--primary-dark);
+    color: white;
+    border: 1px solid var(--gold);
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    border-radius: 9px;
+    background-color: white;
+    color: var(--text);
+}
+
+/* Select boxes */
+.stSelectbox [data-baseweb="select"] {
+    border-radius: 9px;
+}
+
+/* Forms and bordered containers */
+[data-testid="stForm"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: white;
+    border: 1px solid #e2e8e2;
+    padding: 18px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Data tables */
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Horizontal separators */
+hr {
+    border-color: #dce8dc;
+}
+
+/* Success messages */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Footer text */
+.stCaption {
+    color: var(--muted);
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.7rem !important;
+    }
+}
+
+/* =====================================
+   FIX: BUTTON TEXT VISIBILITY
+===================================== */
+
+.stButton > button,
+.stButton > button p,
+.stFormSubmitButton > button,
+.stFormSubmitButton > button p {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.stButton > button:hover p,
+.stFormSubmitButton > button:hover p {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   FIX: SIDEBAR TEXT VISIBILITY
+===================================== */
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #ffffff !important;
+}
+
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   REMOVE AUTOMATIC STREAMLIT PAGE NAV
+===================================== */
+
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* =====================================
+   SIDEBAR NAVIGATION RADIO BUTTONS
+===================================== */
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* =====================================
+   PROFESSIONAL FORM STYLE
+===================================== */
+
+[data-testid="stForm"] {
+    background-color: #ffffff;
+    border: 1px solid #dce8dc;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.06);
+}
+
+/* Input focus */
+.stTextInput input:focus,
+.stNumberInput input:focus {
+    border-color: #166534;
+    box-shadow: 0 0 0 1px #166534;
+}
+
+/* =====================================
+   SIDEBAR ACCOUNT SECTION
+===================================== */
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   PAGE SPACING
+===================================== */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* LOGIN PAGE IMPROVEMENTS */
+
+[data-testid="stForm"] {
+    background: #ffffff !important;
+    border: 1px solid #dce8dc !important;
+    border-radius: 16px !important;
+    padding: 25px !important;
+    box-shadow: 0 6px 22px rgba(20, 83, 45, 0.07);
+}
+
+[data-testid="stFormSubmitButton"] button {
+    background: #166534 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    min-height: 45px;
+}
+
+[data-testid="stFormSubmitButton"] button p {
+    color: #ffffff !important;
+}
+
+.stTextInput label {
+    color: #14532d !important;
+    font-weight: 600 !important;
+}
+
+/* =====================================
+   REGISTRATION PAGE
+===================================== */
+
+[data-testid="stForm"] {
+    background: #ffffff !important;
+    border: 1px solid #dce8dc !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    box-shadow: 0 6px 22px rgba(20, 83, 45, 0.07);
+}
+
+[data-testid="stForm"] h3 {
+    color: #14532d !important;
+}
+
+[data-testid="stFormSubmitButton"] button,
+.stButton > button {
+    background: #166534 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    min-height: 44px;
+}
+
+[data-testid="stFormSubmitButton"] button p,
+.stButton > button p {
+    color: #ffffff !important;
+}
+
+[data-testid="stForm"] label {
+    color: #14532d !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+/* =====================================
+   COMPACT LOGIN PAGE - DESKTOP
+===================================== */
+
+.block-container {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.4rem !important;
+    max-width: 850px !important;
+}
+
+/* Reduce heading spacing */
+h1 {
+    margin-top: 0.3rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+h3 {
+    margin-top: 0.4rem !important;
+    margin-bottom: 0.6rem !important;
+}
+
+/* Compact login form */
+[data-testid="stForm"] {
+    padding: 15px 20px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Reduce space between form elements */
+[data-testid="stForm"] [data-testid="stVerticalBlock"] {
+    gap: 0.65rem !important;
+}
+
+/* Smaller inputs */
+.stTextInput input {
+    min-height: 38px !important;
+}
+
+/* Compact buttons */
+.stButton > button,
+[data-testid="stFormSubmitButton"] button {
+    min-height: 38px !important;
+    padding: 5px 12px !important;
+}
+
+/* Reduce divider spacing */
+hr {
+    margin-top: 0.65rem !important;
+    margin-bottom: 0.65rem !important;
+}
+
+/* Smaller footer spacing */
+.stCaption {
+    margin-top: 0 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 0.5rem 1rem !important;
+    }
+
+    [data-testid="stForm"] {
+        padding: 12px !important;
+    }
+}
+.block-container {
+    max-width: 850px !important;
+}
+
+/* =====================================
+   COMPACT REGISTRATION PAGE
+===================================== */
+
+.block-container {
+    max-width: 760px !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+/* Compact registration heading */
+.block-container h1 {
+    font-size: 2rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.35rem !important;
+}
+
+.block-container h2,
+.block-container h3 {
+    margin-top: 0.4rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Compact registration forms */
+[data-testid="stForm"] {
+    padding: 14px 18px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Reduce form field spacing */
+[data-testid="stForm"] [data-testid="stVerticalBlock"] {
+    gap: 0.45rem !important;
+}
+
+/* Smaller input fields */
+.stTextInput input {
+    min-height: 36px !important;
+}
+
+/* Compact buttons */
+.stButton > button,
+[data-testid="stFormSubmitButton"] button {
+    min-height: 36px !important;
+    padding: 4px 12px !important;
+}
+
+/* Compact dividers */
+hr {
+    margin-top: 0.45rem !important;
+    margin-bottom: 0.45rem !important;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+    .block-container {
+        max-width: 100% !important;
+        padding: 0.5rem 0.8rem !important;
+    }
+
+    [data-testid="stForm"] {
+        padding: 12px !important;
+    }
+}
+
+/* Hide Streamlit automatic page navigation */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* Hide sidebar completely on admin pages */
+section[data-testid="stSidebar"] {
+    display: none !important;
+}
+
+button[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+}
+

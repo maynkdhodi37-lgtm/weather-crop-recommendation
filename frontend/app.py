@@ -1,11 +1,68 @@
 import streamlit as st
 import requests
 
+from pathlib import Path
 st.set_page_config(
     page_title="Weather Crop Recommendation",
     page_icon="🌱",
     layout="wide"
 )
+
+CSS_FILE = Path(__file__).parent / "assets" / "style.css"
+
+if CSS_FILE.exists():
+    with open(CSS_FILE,"r",encoding="utf-8") as file:
+        css = file.read()
+        st.markdown(
+            f"<style>{css}</style>",
+            unsafe_allow_html = True
+        ) 
+
+# Main Application Layout Styling
+st.markdown(
+    """
+    <style>
+        .block-container {
+            max-width: 1500px !important;
+            width: 95% !important;
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+            padding-left: 2rem !important;
+            padding-right: 2rem !important;
+        }
+
+        @media (max-width: 768px) {
+            .block-container {
+                width: 100% !important;
+                padding: 1.5rem 1rem !important;
+            }
+        }
+
+/* Keep Logout button at the bottom of sidebar */
+section[data-testid="stSidebar"] div[data-testid="stButton"] {
+    position: fixed !important;
+    bottom: 25px !important;
+    left: 24px !important;
+    width: 250px !important;
+    z-index: 999 !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stButton"] button {
+    width: 100% !important;
+    min-height: 44px !important;
+    border-radius: 10px !important;
+    background: #166534 !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600 !important;
+}
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
 if "api_session" not in st.session_state:
     st.session_state.api_session = requests.Session()
 if "logged_in" not in st.session_state:
